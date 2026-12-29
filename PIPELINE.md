@@ -6,7 +6,8 @@
 | 2. Merge | Needs the sanity tests to pass on up-to-date code, and your approval as owner. | Rules "Sanity must pass" and "Owner must approve" |
 | 3. QA | The site is built once, deployed to the QA pod, and the full suite runs against it. If the pod does not start, QA goes back to the previous build. | `.github/workflows/release.yml` |
 | 4. AI review | Issues, use cases and test cases are posted on the pull request, with the QA link. | `.github/workflows/ai-review.yml` |
-| 5. Release | After you approve, the same build goes to the public site and sanity runs there. | `.github/workflows/release.yml` |
+| 5. Approved tests | Comment `/approve TC1 TC3` or `/approve all` on the pull request. AI writes only those as Playwright tests, keeps the ones that pass, and you add them with a pull request. | `.github/workflows/ai-tests.yml` |
+| 6. Release | After you approve, the same build goes to the public site and sanity runs there. | `.github/workflows/release.yml` |
 
 Every address has a `/version.json` that shows which commit it is serving.
 

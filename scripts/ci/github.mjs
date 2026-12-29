@@ -23,10 +23,9 @@ export async function allPages(path) {
 export const plain = (s) => String(s ?? '').replace(/\u001b\[[0-9;]*m/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/@/g, '@\u200b').replace(/\]\(/g, '] (').replace(/https?:\/\//gi, (m) => m.replace('://', ':\u200b//')).replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ').trim();
 
 // Keeps one comment per kind and updates it, so re-runs do not fill the pull request.
-export async function upsertComment(pr, kind, body, { onlyIfExists = false } = {}) {
+export async function upsertComment(pr, kind, body) {
   const marker = `<!-- tokri:${kind} -->`;
   const old = (await allPages(`/issues/${pr}/comments`)).find((c) => c.user?.type === 'Bot' && c.body?.startsWith(marker));
-  if (!old && onlyIfExists) return;
   const payload = { body: `${marker}\n${body}`.slice(0, 65_000) };
   if (old) await github(`/issues/comments/${old.id}`, { method: 'PATCH', body: JSON.stringify(payload) });
   else await github(`/issues/${pr}/comments`, { method: 'POST', body: JSON.stringify(payload) });
