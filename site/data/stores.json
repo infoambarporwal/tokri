@@ -1,0 +1,52 @@
+[
+  {
+    "id": "indiranagar",
+    "city": "Bengaluru",
+    "name": "Indiranagar",
+    "address": "100 Feet Road, near the metro",
+    "lat": 12.978,
+    "lng": 77.64,
+    "slots": [
+      "7 to 9 am",
+      "11 am to 1 pm",
+      "6 to 8 pm"
+    ]
+  },
+  {
+    "id": "bandra",
+    "city": "Mumbai",
+    "name": "Bandra West",
+    "address": "Hill Road, opposite the garden",
+    "lat": 19.055,
+    "lng": 72.83,
+    "slots": [
+      "8 to 10 am",
+      "5 to 7 pm"
+    ]
+  },
+  {
+    "id": "kothrud",
+    "city": "Pune",
+    "name": "Kothrud",
+    "address": "Paud Road, beside the depot",
+    "lat": 18.507,
+    "lng": 73.807,
+    "slots": [
+      "7 to 9 am",
+      "4 to 6 pm",
+      "8 to 10 pm"
+    ]
+  },
+  {
+    "id": "hauzkhas",
+    "city": "Delhi",
+    "name": "Hauz Khas",
+    "address": "Main Market, block E",
+    "lat": 28.549,
+    "lng": 77.2,
+    "slots": [
+      "9 to 11 am",
+      "7 to 9 pm"
+    ]
+  }
+]

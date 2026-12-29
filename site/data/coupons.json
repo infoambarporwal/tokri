@@ -1,0 +1,10 @@
+{
+  "TOKRI10": {
+    "percent": 10,
+    "minimum": 200
+  },
+  "FIRST50": {
+    "flat": 50,
+    "minimum": 300
+  }
+}

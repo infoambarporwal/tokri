@@ -1,0 +1,10 @@
+{
+  "valid": { "name": "Asha Rao", "phone": "9876543210", "pin": "560038", "address": "14 Lake View Road, Indiranagar" },
+  "invalid": [
+    { "case": "name is missing", "field": "Full name", "value": "", "message": "Enter your full name" },
+    { "case": "mobile number is too short", "field": "Mobile number", "value": "98765", "message": "Enter a 10-digit mobile number" },
+    { "case": "mobile number has letters", "field": "Mobile number", "value": "98765abcde", "message": "Enter a 10-digit mobile number" },
+    { "case": "PIN code starts with zero", "field": "PIN code", "value": "012345", "message": "Enter a 6-digit PIN code" },
+    { "case": "address is too short", "field": "Address", "value": "Flat 2", "message": "Enter your full address" }
+  ]
+}

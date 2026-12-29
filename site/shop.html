@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop, Tokri</title>
+<meta name="description" content="Browse vegetables, fruit, dairy and staples.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/shop.js"></script>
+</head>
+<body>
+<main id="main">
+<div class="wrap page"><h1 class="sr">Shop</h1><div id="searchbox"></div></div>
+<div class="wrap shop">
+  <aside aria-label="Filters">
+    <div class="drop" id="basket" data-testid="drop-basket">Drag items here to add them</div>
+    <div class="field"><label for="category">Aisle</label><select id="category"><option value="">All aisles</option></select></div>
+    <div class="field multi"><label id="brand-label" for="brand-button">Brands</label>
+      <button type="button" id="brand-button" aria-expanded="false" aria-controls="brand-list">Any brand</button>
+      <div role="group" id="brand-list" aria-labelledby="brand-label" hidden></div></div>
+    <div class="field"><label for="diet">Dietary needs</label><select id="diet" multiple size="5" aria-describedby="diet-help"></select><small id="diet-help" class="muted">Hold Ctrl or ⌘ to pick several</small></div>
+    <div class="field"><label for="max">Up to <output id="max-out">₹600</output></label><input id="max" type="range" min="50" max="600" step="50" value="600"></div>
+    <button class="plain" id="clear">Clear filters</button>
+    <section style="margin-top:2rem"><h2 class="sr">Shopping list</h2>
+      <div class="field"><label for="list-file">Upload a shopping list</label><input id="list-file" type="file" accept=".txt,.csv" aria-describedby="list-result"><div id="list-result" role="status"></div><small class="muted">A text file with one item per line</small></div>
+    </section>
+  </aside>
+  <div class="wallpaper">
+    <div class="bar"><strong id="result-count" role="status" data-testid="result-count">Loading items</strong>
+      <label for="sort">Sort by <select id="sort"><option value="">Aisle order</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Name, A to Z</option></select></label></div>
+    <div id="products"></div>
+  </div>
+</div>
+</main>
+</body>
+</html>

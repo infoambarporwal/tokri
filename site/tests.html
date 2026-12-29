@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test runner, Tokri</title>
+<meta name="description" content="Launch the Playwright suite and watch the results.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/tests.js"></script>
+</head>
+<body>
+<main id="main">
+<div class="wrap page"><h1>Run the Playwright tests</h1></div>
+<div class="wrap runner">
+  <form id="run">
+    <p><button id="go">Run tests</button> <button type="button" class="plain" id="stop" hidden>Stop</button></p>
+    <p><label style="font-weight:400"><input type="checkbox" id="headed">Show the browser, slowed down</label></p>
+    <fieldset class="suites" id="suites"><legend>Choose a suite</legend></fieldset>
+  </form>
+  <section aria-label="Results">
+    <div class="notice" id="hosted" hidden><p><strong>This is the hosted copy, so it shows the last saved run.</strong> A web host cannot open browsers. To launch tests from this page, run <code>npm start</code> on your computer and open <code>localhost:4173/tests.html</code>.</p></div>
+    <h2 id="heading">Ready to run</h2><p class="muted" id="sub">Pick a suite, then run it. Each result appears here as the test finishes.</p>
+    <div id="board" hidden><div class="score"><span><b id="passed">0</b>passed</span><span><b id="failed">0</b>failed</span><span class="muted" id="time"></span></div>
+      <div class="meter" role="img" aria-label="Progress"><i id="ok" style="width:0"></i><i id="bad" style="width:0"></i></div></div>
+    <p id="report" hidden><a class="btn plain" href="report/index.html" target="_blank" rel="noopener">Open the full Playwright report</a></p>
+    <ol class="log" id="log" tabindex="0" aria-label="Test results" hidden></ol>
+  </section>
+</div>
+</main>
+</body>
+</html>

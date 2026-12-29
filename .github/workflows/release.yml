@@ -1,0 +1,176 @@
+# Runs after every merge to main: build once, deploy to the QA pod, test it there,
+# ask AI for a QA review, then wait for a person before the same build goes public.
+name: QA and release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+      pull-requests: read
+    outputs:
+      image: ${{ steps.names.outputs.image }}
+      pr: ${{ steps.names.outputs.pr }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: names
+        name: Name the build and find its pull request
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          echo "pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty')" >> "$GITHUB_OUTPUT"
+      - name: Assemble the site
+        run: |
+          cp -r site dist
+          echo "{\"commit\":\"$GITHUB_SHA\",\"builtAt\":\"$(date -u +%FT%TZ)\"}" > dist/version.json
+      - uses: actions/upload-artifact@v7
+        with: { name: site, path: dist, retention-days: 30 }
+      - uses: docker/login-action@v4
+        with: { registry: ghcr.io, username: '${{ github.actor }}', password: '${{ github.token }}' }
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.names.outputs.image }}
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+
+  qa:
+    name: Deploy to QA and test
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: { group: qa, cancel-in-progress: false } # one build on the QA pod at a time
+    environment: { name: qa, url: '${{ steps.deploy.outputs.url }}' }
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Connect to the cluster
+        env:
+          SERVER: ${{ vars.OPENSHIFT_SERVER }}
+          NAMESPACE: ${{ vars.OPENSHIFT_NAMESPACE }}
+          TOKEN: ${{ secrets.OPENSHIFT_TOKEN }}
+        run: |
+          if [ -z "$SERVER" ] || [ -z "$NAMESPACE" ] || [ -z "$TOKEN" ]; then
+            echo "::error::QA cluster is not set up. Add OPENSHIFT_SERVER and OPENSHIFT_NAMESPACE as variables and OPENSHIFT_TOKEN as a secret. See PIPELINE.md."; exit 1
+          fi
+          kubectl config set-cluster qa --server="$SERVER"
+          kubectl config set-credentials deployer --token="$TOKEN" > /dev/null
+          kubectl config set-context qa --cluster=qa --user=deployer --namespace="$NAMESPACE"
+          kubectl config use-context qa
+      - name: Deploy
+        id: deploy
+        env: { IMAGE: '${{ needs.build.outputs.image }}' }
+        run: |
+          sed "s|image: IMAGE|image: $IMAGE|" deploy/k8s/app.yaml | kubectl apply -f -
+          if ! kubectl rollout status deployment/tokri-qa --timeout=180s; then
+            kubectl get pods -l app=tokri-qa
+            kubectl get events --sort-by=.lastTimestamp | tail -20
+            kubectl rollout undo deployment/tokri-qa || true
+            echo "::error::The new pod did not start, so QA went back to the previous build. If the events say ImagePullBackOff, make the package public. See PIPELINE.md."; exit 1
+          fi
+          echo "url=https://$(kubectl get route tokri-qa -o jsonpath='{.spec.host}')" >> "$GITHUB_OUTPUT"
+      - name: Check that QA is serving this build
+        env: { URL: '${{ steps.deploy.outputs.url }}' }
+        run: |
+          for i in $(seq 30); do
+            curl -fsS "$URL/version.json" | grep -q "$GITHUB_SHA" && exit 0
+            sleep 4
+          done
+          echo "::error::$URL is not serving commit $GITHUB_SHA"; exit 1
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Test the QA site
+        run: npm test
+        env: { BASE_URL: '${{ steps.deploy.outputs.url }}' }
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: qa-report
+          path: |
+            playwright-report
+            test-results/results.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  qa-comment:
+    name: Report QA result on the PR
+    needs: [build, qa]
+    if: ${{ !cancelled() && needs.build.outputs.pr != '' && needs.qa.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with: { name: qa-report, path: report }
+      - run: node scripts/ci/comment-results.mjs "$PR" qa "$OUTCOME" report/test-results/results.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.build.outputs.pr }}
+          OUTCOME: ${{ needs.qa.result }}
+          COMMIT: ${{ github.sha }}
+
+  ai-review:
+    name: AI review
+    needs: [build, qa]
+    if: ${{ !cancelled() && needs.build.outputs.pr != '' }}
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: ./.github/workflows/ai-review.yml
+    with:
+      pr: ${{ needs.build.outputs.pr }}
+      qa_url: ${{ needs.qa.outputs.url }}
+    secrets:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+  release:
+    name: Release to the public site
+    needs: qa
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: { group: public-site, cancel-in-progress: false }
+    environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url }}' } # waits here for approval
+    outputs:
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: site, path: dist }
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+  release-check:
+    name: Sanity on the public site
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:sanity
+        env: { BASE_URL: '${{ needs.release.outputs.url }}' }
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with: { name: public-site-report, path: playwright-report, retention-days: 30 }

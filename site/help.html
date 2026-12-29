@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help, Tokri</title>
+<meta name="description" content="Find a store, check points and get answers.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/help.js"></script>
+</head>
+<body>
+<main id="main">
+<div class="wrap page"><h1>Help</h1></div>
+<div class="wrap help">
+  <div>
+    <section><h2>Find your store</h2><iframe src="frames/store-finder.html" title="Store finder" name="store-finder" height="430" allow="geolocation"></iframe></section>
+    <section><h2>Common questions</h2>
+      <details><summary>When will my order arrive?</summary><p>In the time slot you choose at checkout. We send a message when the rider leaves the store.</p></details>
+      <details><summary>What does delivery cost?</summary><p>₹30, or free when you spend ₹500 or more.</p></details>
+      <details><summary>Can I return something?</summary><p>Yes. Hand it back to the rider, or bring it to the store within two days.</p></details>
+    </section>
+  </div>
+  <div>
+    <section class="panel"><h2>Loyalty points</h2><loyalty-card></loyalty-card></section>
+    <section><h2>Talk to us</h2><p>Chat opens in a small window, so you can keep shopping.</p><button id="chat">Open chat window</button><p id="chat-status" role="status"></p></section>
+  </div>
+</div>
+</main>
+</body>
+</html>

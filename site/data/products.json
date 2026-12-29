@@ -1,0 +1,293 @@
+[
+  {
+    "id": "tomato",
+    "name": "Tomatoes",
+    "unit": "500 g",
+    "price": 28,
+    "mrp": 35,
+    "category": "Vegetables",
+    "brand": "Farm Direct",
+    "diet": [
+      "Vegan",
+      "Organic"
+    ],
+    "about": "Firm and red, picked for curries and salads.",
+    "stock": 40
+  },
+  {
+    "id": "onion",
+    "name": "Onions",
+    "unit": "1 kg",
+    "price": 42,
+    "mrp": 48,
+    "category": "Vegetables",
+    "brand": "Farm Direct",
+    "diet": [
+      "Vegan"
+    ],
+    "about": "Medium Nashik onions with dry skins.",
+    "stock": 40
+  },
+  {
+    "id": "potato",
+    "name": "Potatoes",
+    "unit": "1 kg",
+    "price": 34,
+    "mrp": 40,
+    "category": "Vegetables",
+    "brand": "Farm Direct",
+    "diet": [
+      "Vegan"
+    ],
+    "about": "Good for sabzi, chips and parathas.",
+    "stock": 40
+  },
+  {
+    "id": "brinjal",
+    "name": "Brinjal",
+    "unit": "500 g",
+    "price": 36,
+    "mrp": 44,
+    "category": "Vegetables",
+    "brand": "Green Acre",
+    "diet": [
+      "Vegan",
+      "Organic"
+    ],
+    "about": "Large and glossy, right for bharta.",
+    "stock": 40
+  },
+  {
+    "id": "banana",
+    "name": "Bananas",
+    "unit": "6 pieces",
+    "price": 45,
+    "mrp": 50,
+    "category": "Fruit",
+    "brand": "Farm Direct",
+    "diet": [
+      "Vegan"
+    ],
+    "about": "Robusta bananas, ready to eat in a day.",
+    "stock": 40
+  },
+  {
+    "id": "mango",
+    "name": "Alphonso mangoes",
+    "unit": "4 pieces",
+    "price": 320,
+    "mrp": 380,
+    "category": "Fruit",
+    "brand": "Green Acre",
+    "diet": [
+      "Vegan",
+      "Organic"
+    ],
+    "about": "Sweet Ratnagiri Alphonso.",
+    "stock": 40
+  },
+  {
+    "id": "apple",
+    "name": "Shimla apples",
+    "unit": "4 pieces",
+    "price": 165,
+    "mrp": 180,
+    "category": "Fruit",
+    "brand": "Farm Direct",
+    "diet": [
+      "Vegan"
+    ],
+    "about": "Crisp hill apples.",
+    "stock": 40
+  },
+  {
+    "id": "coconut",
+    "name": "Coconut",
+    "unit": "1 piece",
+    "price": 38,
+    "mrp": 45,
+    "category": "Fruit",
+    "brand": "Green Acre",
+    "diet": [
+      "Vegan"
+    ],
+    "about": "Whole, with water inside.",
+    "stock": 0
+  },
+  {
+    "id": "milk",
+    "name": "Toned milk",
+    "unit": "1 L",
+    "price": 56,
+    "mrp": 58,
+    "category": "Dairy",
+    "brand": "Gauri",
+    "diet": [
+      "Vegetarian"
+    ],
+    "about": "Pasteurised, delivered chilled.",
+    "stock": 40
+  },
+  {
+    "id": "curd",
+    "name": "Fresh curd",
+    "unit": "400 g",
+    "price": 40,
+    "mrp": 45,
+    "category": "Dairy",
+    "brand": "Gauri",
+    "diet": [
+      "Vegetarian"
+    ],
+    "about": "Thick set curd.",
+    "stock": 40
+  },
+  {
+    "id": "paneer",
+    "name": "Paneer",
+    "unit": "200 g",
+    "price": 92,
+    "mrp": 105,
+    "category": "Dairy",
+    "brand": "Gauri",
+    "diet": [
+      "Vegetarian",
+      "High protein"
+    ],
+    "about": "Soft block for tikka and curries.",
+    "stock": 40
+  },
+  {
+    "id": "eggs",
+    "name": "Farm eggs",
+    "unit": "6 pieces",
+    "price": 60,
+    "mrp": 66,
+    "category": "Dairy",
+    "brand": "Green Acre",
+    "diet": [
+      "High protein"
+    ],
+    "about": "Brown eggs from free-range hens.",
+    "stock": 40
+  },
+  {
+    "id": "atta",
+    "name": "Whole wheat atta",
+    "unit": "5 kg",
+    "price": 265,
+    "mrp": 299,
+    "category": "Staples",
+    "brand": "Annapurna Mills",
+    "diet": [
+      "Vegan"
+    ],
+    "about": "Stone-ground for soft rotis.",
+    "stock": 40
+  },
+  {
+    "id": "rice",
+    "name": "Basmati rice",
+    "unit": "5 kg",
+    "price": 540,
+    "mrp": 625,
+    "category": "Staples",
+    "brand": "Annapurna Mills",
+    "diet": [
+      "Vegan",
+      "Gluten free"
+    ],
+    "about": "Aged long-grain rice.",
+    "stock": 40
+  },
+  {
+    "id": "dal",
+    "name": "Toor dal",
+    "unit": "1 kg",
+    "price": 158,
+    "mrp": 175,
+    "category": "Staples",
+    "brand": "Annapurna Mills",
+    "diet": [
+      "Vegan",
+      "Gluten free",
+      "High protein"
+    ],
+    "about": "Unpolished split pigeon peas.",
+    "stock": 40
+  },
+  {
+    "id": "oil",
+    "name": "Mustard oil",
+    "unit": "1 L",
+    "price": 172,
+    "mrp": 190,
+    "category": "Staples",
+    "brand": "Annapurna Mills",
+    "diet": [
+      "Vegan",
+      "Gluten free"
+    ],
+    "about": "Cold-pressed, with a sharp aroma.",
+    "stock": 40
+  },
+  {
+    "id": "bread",
+    "name": "Brown bread",
+    "unit": "400 g",
+    "price": 48,
+    "mrp": 52,
+    "category": "Snacks and drinks",
+    "brand": "Morning Oven",
+    "diet": [
+      "Vegetarian"
+    ],
+    "about": "Baked the same morning.",
+    "stock": 40
+  },
+  {
+    "id": "biscuits",
+    "name": "Butter biscuits",
+    "unit": "200 g",
+    "price": 35,
+    "mrp": 40,
+    "category": "Snacks and drinks",
+    "brand": "Morning Oven",
+    "diet": [
+      "Vegetarian"
+    ],
+    "about": "Crumbly tea-time biscuits.",
+    "stock": 40
+  },
+  {
+    "id": "chai",
+    "name": "Assam chai",
+    "unit": "500 g",
+    "price": 245,
+    "mrp": 280,
+    "category": "Snacks and drinks",
+    "brand": "Hill Leaf",
+    "diet": [
+      "Vegan",
+      "Gluten free"
+    ],
+    "about": "Strong CTC tea leaves.",
+    "stock": 40
+  },
+  {
+    "id": "honey",
+    "name": "Forest honey",
+    "unit": "250 g",
+    "price": 210,
+    "mrp": 240,
+    "category": "Snacks and drinks",
+    "brand": "Hill Leaf",
+    "diet": [
+      "Vegetarian",
+      "Gluten free",
+      "Organic"
+    ],
+    "about": "Raw honey from the Nilgiris.",
+    "stock": 40
+  }
+]

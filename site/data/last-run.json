@@ -1,0 +1,685 @@
+{
+ "finishedAt": "2026-12-22T19:20:57.432Z",
+ "ms": 55441.611999999994,
+ "tests": [
+  {
+   "title": "sign in and save the session",
+   "file": "auth.setup.ts",
+   "project": "setup",
+   "status": "passed",
+   "ms": 656
+  },
+  {
+   "title": "Home page has no WCAG A or AA violations",
+   "file": "a11y/a11y.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 1212
+  },
+  {
+   "title": "Shop page has no WCAG A or AA violations",
+   "file": "a11y/a11y.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 1253
+  },
+  {
+   "title": "Cart page has no WCAG A or AA violations",
+   "file": "a11y/a11y.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 1034
+  },
+  {
+   "title": "Help page has no WCAG A or AA violations",
+   "file": "a11y/a11y.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 1116
+  },
+  {
+   "title": "Dashboard page has no WCAG A or AA violations",
+   "file": "a11y/a11y.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 1133
+  },
+  {
+   "title": "Test runner page has no WCAG A or AA violations",
+   "file": "a11y/a11y.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 978
+  },
+  {
+   "title": "navigation has the expected structure",
+   "file": "a11y/a11y.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 386
+  },
+  {
+   "title": "products.json is served and well formed",
+   "file": "api/data.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 26
+  },
+  {
+   "title": "every ordered item exists, and totals add up",
+   "file": "api/data.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 26
+  },
+  {
+   "title": "the page shows exactly what the JSON says",
+   "file": "api/data.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 376
+  },
+  {
+   "title": "a missing file returns 404",
+   "file": "api/data.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 8
+  },
+  {
+   "title": "replaces the product list with mock data",
+   "file": "api/network.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 324
+  },
+  {
+   "title": "changes one field of the real response",
+   "file": "api/network.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 364
+  },
+  {
+   "title": "shows a helpful message when the server fails",
+   "file": "api/network.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 384
+  },
+  {
+   "title": "shows a loading state on a slow network",
+   "file": "api/network.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 372
+  },
+  {
+   "title": "recovers after going offline",
+   "file": "api/network.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 573
+  },
+  {
+   "title": "waits for one particular response",
+   "file": "api/network.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 327
+  },
+  {
+   "title": "alert: ordering more than ten shows a limit",
+   "file": "interactions/alerts.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 433
+  },
+  {
+   "title": "confirm: Cancel keeps the item, OK removes it",
+   "file": "interactions/alerts.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 496
+  },
+  {
+   "title": "prompt: typing a discount code applies it",
+   "file": "interactions/alerts.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 426
+  },
+  {
+   "title": "countdown reaches midnight on a controlled clock",
+   "file": "interactions/dates-and-time.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 575
+  },
+  {
+   "title": "date picker refuses today",
+   "file": "interactions/dates-and-time.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 619
+  },
+  {
+   "title": "dropdown: pick by label, by value and by position",
+   "file": "interactions/dropdowns.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 400
+  },
+  {
+   "title": "dropdown: lists every aisle",
+   "file": "interactions/dropdowns.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 340
+  },
+  {
+   "title": "multi-select list: choose several, then clear",
+   "file": "interactions/dropdowns.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 391
+  },
+  {
+   "title": "custom multi-select: tick several brands",
+   "file": "interactions/dropdowns.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 529
+  },
+  {
+   "title": "uploads a shopping list from disk",
+   "file": "interactions/files.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 385
+  },
+  {
+   "title": "uploads a file made inside the test",
+   "file": "interactions/files.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 360
+  },
+  {
+   "title": "downloads the invoice and checks what is in it",
+   "file": "interactions/files.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 585
+  },
+  {
+   "title": "exports the filtered orders as CSV",
+   "file": "interactions/files.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 438
+  },
+  {
+   "title": "works inside a frame",
+   "file": "interactions/frames.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 433
+  },
+  {
+   "title": "works inside a frame within a frame",
+   "file": "interactions/frames.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 480
+  },
+  {
+   "title": "reaches into a shadow DOM component",
+   "file": "interactions/frames.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 451
+  },
+  {
+   "title": "uses a pretend location to find the nearest store",
+   "file": "interactions/frames.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 442
+  },
+  {
+   "title": "slash jumps to search; select-all and delete clear it",
+   "file": "interactions/keyboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 467
+  },
+  {
+   "title": "Tab reaches the skip link first, then the logo",
+   "file": "interactions/keyboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 386
+  },
+  {
+   "title": "arrow keys move the price slider",
+   "file": "interactions/keyboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 424
+  },
+  {
+   "title": "Enter saves a cart note and Escape abandons it",
+   "file": "interactions/keyboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 535
+  },
+  {
+   "title": "drag and drop an item into the basket",
+   "file": "interactions/mouse.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 451
+  },
+  {
+   "title": "hover shows product details",
+   "file": "interactions/mouse.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 414
+  },
+  {
+   "title": "right-click opens a quick-add menu",
+   "file": "interactions/mouse.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 408
+  },
+  {
+   "title": "scrolls to an item far down the page",
+   "file": "interactions/mouse.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 446
+  },
+  {
+   "title": "link that opens a new tab",
+   "file": "interactions/popups.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 599
+  },
+  {
+   "title": "chat window talks to the page that opened it",
+   "file": "interactions/popups.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 1290
+  },
+  {
+   "title": "popup opens on the first visit only",
+   "file": "interactions/popups.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 1257
+  },
+  {
+   "title": "an unexpected popup is closed automatically",
+   "file": "interactions/popups.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 1004
+  },
+  {
+   "title": "starts empty and points to the shop",
+   "file": "regression/cart.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 426
+  },
+  {
+   "title": "changing a quantity updates every total",
+   "file": "regression/cart.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 496
+  },
+  {
+   "title": "items survive a page reload",
+   "file": "regression/cart.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 577
+  },
+  {
+   "title": "discount code NOPE is refused with a reason",
+   "file": "regression/cart.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 435
+  },
+  {
+   "title": "discount code first50 is refused with a reason",
+   "file": "regression/cart.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 418
+  },
+  {
+   "title": "refuses the order when name is missing",
+   "file": "regression/checkout.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 583
+  },
+  {
+   "title": "refuses the order when mobile number is too short",
+   "file": "regression/checkout.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 577
+  },
+  {
+   "title": "refuses the order when mobile number has letters",
+   "file": "regression/checkout.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 553
+  },
+  {
+   "title": "refuses the order when PIN code starts with zero",
+   "file": "regression/checkout.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 580
+  },
+  {
+   "title": "refuses the order when address is too short",
+   "file": "regression/checkout.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 587
+  },
+  {
+   "title": "end to end: shop, pay, then see the order on the dashboard",
+   "file": "regression/checkout.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 1084
+  },
+  {
+   "title": "refuses \"manager\" with password \"wrong\"",
+   "file": "regression/dashboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 347
+  },
+  {
+   "title": "refuses \"someone\" with password \"basket123\"",
+   "file": "regression/dashboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 326
+  },
+  {
+   "title": "refuses \"\" with password \"\"",
+   "file": "regression/dashboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 347
+  },
+  {
+   "title": "headline numbers match orders.json",
+   "file": "regression/dashboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 432
+  },
+  {
+   "title": "changing the date range redraws the numbers and chart",
+   "file": "regression/dashboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 416
+  },
+  {
+   "title": "table sorts by total",
+   "file": "regression/dashboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 520
+  },
+  {
+   "title": "table filters by status and customer",
+   "file": "regression/dashboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 515
+  },
+  {
+   "title": "table pages forward and back",
+   "file": "regression/dashboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 451
+  },
+  {
+   "title": "sign out returns to the sign-in form",
+   "file": "regression/dashboard.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 502
+  },
+  {
+   "title": "typing \"mil\" suggests Toned milk",
+   "file": "regression/search.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 611
+  },
+  {
+   "title": "typing \"oni\" suggests Onions",
+   "file": "regression/search.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 632
+  },
+  {
+   "title": "typing \"fruit\" suggests Bananas, Alphonso mangoes, Shimla apples, Coconut",
+   "file": "regression/search.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 695
+  },
+  {
+   "title": "typing \"DAL\" suggests Toor dal",
+   "file": "regression/search.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 627
+  },
+  {
+   "title": "clicking a suggestion filters the shop",
+   "file": "regression/search.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 605
+  },
+  {
+   "title": "a suggestion can be picked with the arrow keys",
+   "file": "regression/search.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 686
+  },
+  {
+   "title": "says so when nothing matches, and Escape closes the list",
+   "file": "regression/search.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 635
+  },
+  {
+   "title": "searching from Home lands on filtered results",
+   "file": "regression/search.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 814
+  },
+  {
+   "title": "sorts by price in both directions",
+   "file": "regression/shop.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 435
+  },
+  {
+   "title": "combines aisle, brand and dietary filters",
+   "file": "regression/shop.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 582
+  },
+  {
+   "title": "price slider limits the results",
+   "file": "regression/shop.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 454
+  },
+  {
+   "title": "a sold-out item cannot be added",
+   "file": "regression/shop.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 386
+  },
+  {
+   "title": "Home tab opens without errors",
+   "file": "sanity/sanity.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 497
+  },
+  {
+   "title": "Shop tab opens without errors",
+   "file": "sanity/sanity.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 518
+  },
+  {
+   "title": "Cart tab opens without errors",
+   "file": "sanity/sanity.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 437
+  },
+  {
+   "title": "Help tab opens without errors",
+   "file": "sanity/sanity.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 527
+  },
+  {
+   "title": "Dashboard tab opens without errors",
+   "file": "sanity/sanity.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 464
+  },
+  {
+   "title": "Test runner tab opens without errors",
+   "file": "sanity/sanity.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 502
+  },
+  {
+   "title": "shop shows the full product list",
+   "file": "sanity/sanity.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 355
+  },
+  {
+   "title": "an item can be added to the cart",
+   "file": "sanity/sanity.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 391
+  },
+  {
+   "title": "manager can sign in to the dashboard",
+   "file": "sanity/sanity.spec.ts",
+   "project": "chromium",
+   "status": "passed",
+   "ms": 446
+  },
+  {
+   "title": "Home tab opens without errors",
+   "file": "sanity/sanity.spec.ts",
+   "project": "mobile",
+   "status": "passed",
+   "ms": 689
+  },
+  {
+   "title": "Shop tab opens without errors",
+   "file": "sanity/sanity.spec.ts",
+   "project": "mobile",
+   "status": "passed",
+   "ms": 617
+  },
+  {
+   "title": "Cart tab opens without errors",
+   "file": "sanity/sanity.spec.ts",
+   "project": "mobile",
+   "status": "passed",
+   "ms": 543
+  },
+  {
+   "title": "Help tab opens without errors",
+   "file": "sanity/sanity.spec.ts",
+   "project": "mobile",
+   "status": "passed",
+   "ms": 596
+  },
+  {
+   "title": "Dashboard tab opens without errors",
+   "file": "sanity/sanity.spec.ts",
+   "project": "mobile",
+   "status": "passed",
+   "ms": 532
+  },
+  {
+   "title": "Test runner tab opens without errors",
+   "file": "sanity/sanity.spec.ts",
+   "project": "mobile",
+   "status": "passed",
+   "ms": 587
+  },
+  {
+   "title": "shop shows the full product list",
+   "file": "sanity/sanity.spec.ts",
+   "project": "mobile",
+   "status": "passed",
+   "ms": 446
+  },
+  {
+   "title": "an item can be added to the cart",
+   "file": "sanity/sanity.spec.ts",
+   "project": "mobile",
+   "status": "passed",
+   "ms": 478
+  },
+  {
+   "title": "manager can sign in to the dashboard",
+   "file": "sanity/sanity.spec.ts",
+   "project": "mobile",
+   "status": "passed",
+   "ms": 546
+  }
+ ]
+}

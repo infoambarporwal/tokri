@@ -1,0 +1,46 @@
+# The QA pod, its internal address and its public web address.
+# The pipeline replaces IMAGE with the exact build being deployed.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tokri-qa
+  labels: { app: tokri-qa }
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector: { matchLabels: { app: tokri-qa } }
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  template:
+    metadata: { labels: { app: tokri-qa } }
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: web
+          image: IMAGE
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8080 }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 10 }
+          resources:
+            requests: { cpu: 20m, memory: 32Mi }
+            limits: { cpu: 200m, memory: 128Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities: { drop: [ALL] }
+            seccompProfile: { type: RuntimeDefault }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: tokri-qa }
+spec:
+  selector: { app: tokri-qa }
+  ports: [{ port: 80, targetPort: 8080 }]
+---
+# OpenShift only. On another kind of cluster, replace this with an Ingress.
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata: { name: tokri-qa }
+spec:
+  to: { kind: Service, name: tokri-qa }
+  port: { targetPort: 8080 }
+  tls: { termination: edge, insecureEdgeTerminationPolicy: Redirect }

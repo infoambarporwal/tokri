@@ -1,0 +1,6 @@
+[
+  { "type": "mil", "expect": ["Toned milk"] },
+  { "type": "oni", "expect": ["Onions"] },
+  { "type": "fruit", "expect": ["Bananas", "Alphonso mangoes", "Shimla apples", "Coconut"] },
+  { "type": "DAL", "expect": ["Toor dal"] }
+]

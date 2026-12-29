@@ -1,0 +1,36 @@
+# AI review for QA. Runs after each QA deployment, from the Actions tab,
+# or when a collaborator comments /qa-review on a pull request.
+name: AI review
+on:
+  workflow_call:
+    inputs:
+      pr: { type: string, required: true }
+      qa_url: { type: string, required: false }
+    secrets:
+      GEMINI_API_KEY: { required: false }
+  workflow_dispatch:
+    inputs:
+      pr: { type: string, required: true, description: Pull request number }
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  review:
+    name: Issues, use cases and test cases
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.event.issue.pull_request && startsWith(github.event.comment.body, '/qa-review') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/ci/ai-review.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+          PR: ${{ inputs.pr || github.event.issue.number }}
+          QA_URL: ${{ inputs.qa_url }}

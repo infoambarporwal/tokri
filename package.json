@@ -1,0 +1,38 @@
+{
+  "name": "tokri-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A grocery store website with an end-to-end Playwright test suite you can launch from the site itself",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "setup": "npm install && npx playwright install chromium",
+    "test": "playwright test --project=chromium --project=mobile",
+    "test:sanity": "playwright test --project=chromium --grep @sanity",
+    "test:regression": "playwright test --project=chromium --grep @regression",
+    "test:interactions": "playwright test --project=chromium --grep @interactions",
+    "test:api": "playwright test --project=chromium --grep @api",
+    "test:a11y": "playwright test --project=chromium --grep @a11y",
+    "test:mobile": "playwright test --project=mobile",
+    "test:cross-browser": "playwright test --project=chromium --project=firefox --project=webkit --grep @sanity",
+    "test:visual": "playwright test --project=visual",
+    "test:visual:update": "playwright test --project=visual --update-snapshots=all",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --project=chromium --debug",
+    "demo": "node scripts/demo.mjs",
+    "demo:failure": "playwright test --project=failure-demo",
+    "report": "playwright show-report",
+    "publish-results": "node scripts/publish-results.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "playwright-core": "1.63.0",
+    "typescript": "5.9.3"
+  }
+}

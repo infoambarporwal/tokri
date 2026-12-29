@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store finder</title>
+<meta name="description" content="Find a store.">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<script type="module" src="../js/store-finder.js"></script>
+</head>
+<body>
+<main id="main">
+<div style="padding:1.2rem">
+  <div class="row2" style="align-items:end"><div class="field"><label for="city">City</label><select id="city"><option value="">Choose a city</option></select></div><div class="field"><button class="plain" id="near">Use my location</button></div></div>
+  <div id="result" role="status"></div>
+  <iframe id="slots" name="slots" title="Delivery slots" height="190" hidden></iframe>
+</div>
+</main>
+</body>
+</html>

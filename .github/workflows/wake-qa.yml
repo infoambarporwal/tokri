@@ -1,0 +1,21 @@
+# The free sandbox stops pods after 12 hours. Run this from the Actions tab before a demo.
+name: Wake QA
+on: workflow_dispatch
+permissions: {}
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - env:
+          SERVER: ${{ vars.OPENSHIFT_SERVER }}
+          NAMESPACE: ${{ vars.OPENSHIFT_NAMESPACE }}
+          TOKEN: ${{ secrets.OPENSHIFT_TOKEN }}
+        run: |
+          kubectl config set-cluster qa --server="$SERVER"
+          kubectl config set-credentials deployer --token="$TOKEN" > /dev/null
+          kubectl config set-context qa --cluster=qa --user=deployer --namespace="$NAMESPACE"
+          kubectl config use-context qa
+          kubectl scale deployment/tokri-qa --replicas=1
+          kubectl rollout status deployment/tokri-qa --timeout=180s
+          echo "QA is up: https://$(kubectl get route tokri-qa -o jsonpath='{.spec.host}')" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokri, groceries by evening</title>
+<meta name="description" content="Order groceries and get them the same evening.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/index.js"></script>
+</head>
+<body>
+<main id="main">
+<div class="hero wrap">
+  <h1>The week’s groceries, home by evening</h1>
+  <p>Order before 4 pm and we deliver the same day, straight from the store nearest you.</p>
+  <div id="searchbox"></div>
+</div>
+<div class="wall"><div class="wrap">
+  <div class="ends"><h2>Today’s prices</h2><span>change in <output id="countdown" data-testid="countdown">00:00:00</output></span></div>
+  <div id="deals"></div>
+</div></div>
+<div class="wrap split">
+  <section><h2>Get the Sunday price list</h2>
+    <p>One email a week with what is in season and what has dropped in price.</p>
+    <form id="newsletter" novalidate>
+      <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" aria-describedby="email-error"><div class="error" id="email-error" role="alert"></div></div>
+      <button>Send me the list</button>
+    </form>
+  </section>
+  <section><h2>Cooking tonight?</h2>
+    <p>Our baingan bharta uses six things you can buy here, and takes 40 minutes.</p>
+    <a class="btn plain" href="recipe.html" target="_blank" rel="noopener">Open the recipe in a new tab</a>
+  </section>
+</div>
+<dialog id="offer" aria-labelledby="offer-title">
+  <h2 id="offer-title">10% off your first basket</h2>
+  <div class="tag">TOKRI10</div>
+  <p>Enter this code in your cart when you spend ₹200 or more.</p>
+  <div class="acts"><button id="offer-use">Save the code</button> <button class="plain" id="offer-close">No thanks</button></div>
+</dialog>
+</main>
+</body>
+</html>
