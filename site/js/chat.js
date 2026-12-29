@@ -8,3 +8,5 @@ $('#send').onsubmit = (e) => {
   setTimeout(() => say('Tokri', 'Thanks. This is a demo, so an automatic reply is all we have.'), 500);
 };
 $('#end').onclick = () => { opener?.postMessage('chat-ended', location.origin); close(); };
+// The form starts disabled, so a message sent before this script loads is not lost.
+for (const el of $('#send').elements) el.disabled = false;
