@@ -1,0 +1,113 @@
+# Turns approved AI test cases into Playwright tests.
+# Runs when a collaborator comments /approve TC1 TC3 (or /approve all) on a pull request,
+# or from the Actions tab.
+name: Automate approved tests
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr: { type: string, required: true, description: Pull request number }
+      approved: { type: string, required: true, default: all, description: 'Test cases to automate, such as TC1 TC3, or all' }
+permissions:
+  contents: read
+env:
+  PR: ${{ inputs.pr || github.event.issue.number }}
+jobs:
+  write:
+    name: AI writes the approved tests
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.event.issue.pull_request && startsWith(github.event.comment.body, '/approve') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    outputs:
+      explained: ${{ steps.write.outputs.explained }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, persist-credentials: false }
+      - id: write
+        run: node scripts/ci/ai-tests.mjs write "$PR" ai-tests.json
+        env:
+          APPROVED: ${{ inputs.approved || github.event.comment.body }}
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+      - uses: actions/upload-artifact@v7
+        with: { name: ai-tests, path: ai-tests.json, retention-days: 30 }
+
+  # AI-written code runs only here: no secrets, no saved login, no shared cache.
+  try:
+    name: Run them twice
+    needs: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      ids: ${{ steps.passed.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v8
+        with: { name: ai-tests }
+      - run: node scripts/ci/ai-tests.mjs spec "$PR" ai-tests.json
+      - run: npx playwright test "tests/ai/pr-$PR.spec.ts" --project=chromium --retries=0 --repeat-each=2
+        continue-on-error: true
+      - id: passed
+        run: node scripts/ci/ai-tests.mjs passed "$PR" test-results/results.json
+      - uses: actions/upload-artifact@v7
+        with: { name: ai-tests-report, path: playwright-report, if-no-files-found: ignore, retention-days: 30 }
+
+  offer:
+    name: Save the ones that passed
+    needs: [write, try]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      IDS: ${{ needs.try.outputs.ids }}
+      BRANCH: ai-tests/pr-${{ inputs.pr || github.event.issue.number }}-${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/download-artifact@v8
+        with: { name: ai-tests, path: ai }
+      - name: Save them on a new branch
+        if: ${{ env.IDS != '' }}
+        run: |
+          node scripts/ci/ai-tests.mjs spec "$PR" ai/ai-tests.json "$IDS"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add tests/ai
+          git commit -m "Add AI tests from PR $PR"
+          git push origin "$BRANCH"
+      - run: node scripts/ci/ai-tests.mjs comment "$PR" ai/ai-tests.json "$IDS"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+  failed:
+    name: Say what went wrong
+    needs: [write, try, offer]
+    if: ${{ failure() && needs.write.outputs.explained != 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, persist-credentials: false }
+      - run: node scripts/ci/ai-tests.mjs failed "$PR"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
